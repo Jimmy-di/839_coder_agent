@@ -1,0 +1,5 @@
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y wget
+RUN wget https://huggingface.co/Mozilla/gemma-3-4b-it-llamafile/resolve/main/google_gemma-3-4b-it-Q6_K.llamafile && chmod +x google_gemma-3-4b-it-Q6_K.llamafile
+EXPOSE 8080
+CMD ["sh", "-c", "/google_gemma-3-4b-it-Q6_K.llamafile --server --host 0.0.0.0 --port 8080 -ngl 999"]

@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install Python dependencies for the agent.
+COPY requirements-dev.txt .
+RUN pip install --no-cache-dir -r requirements-dev.txt
+
+# Copy the agent source files.
+COPY run-agent.py tools.py ./
+
+# The LLM container (built from Dockerfile.llm) should be reachable as "llm".
+# Example in compose: service name "llm", exposing port 8080.
+ENV LLM_BASE_URL=172.0.0.1:8080
+
+CMD ["python", "run-agent.py"]
